@@ -3,10 +3,8 @@ package com.github.nramc.dev.journey.api.account.web.auth.mfa;
 import com.github.nramc.dev.journey.api.account.codes.ConfirmationCodeUseCase;
 import com.github.nramc.dev.journey.api.account.jwt.JwtGenerator;
 import com.github.nramc.dev.journey.api.account.repository.AuthUser;
-import com.github.nramc.dev.journey.api.infrastructure.security.InMemoryUserDetailsConfig;
 import com.github.nramc.dev.journey.api.infrastructure.security.JwtProperties;
-import com.github.nramc.dev.journey.api.infrastructure.security.RateLimitConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityConfig;
+import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityTestContext;
 import com.github.nramc.dev.journey.api.shared.domain.user.security.EmailCode;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +13,6 @@ import org.springframework.boot.test.autoconfigure.json.AutoConfigureJson;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -38,9 +35,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = {MultiFactorAuthenticationResource.class})
-@Import({InMemoryUserDetailsConfig.class, JwtGenerator.class, WebSecurityConfig.class, RateLimitConfig.class})
+@WebSecurityTestContext
+@Import(JwtGenerator.class)
 @EnableConfigurationProperties({JwtProperties.class})
-@ActiveProfiles({"test"})
 @AutoConfigureJson
 class MultiFactorAuthenticationResourceTest {
     private static final EmailCode EMAIL_CODE = EmailCode.valueOf(123456);

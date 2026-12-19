@@ -1,9 +1,7 @@
 package com.github.nramc.dev.journey.api.account.web.users.change.password;
 
 import com.github.nramc.dev.journey.api.account.repository.AuthUserDetailsService;
-import com.github.nramc.dev.journey.api.infrastructure.security.InMemoryUserDetailsConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.RateLimitConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityConfig;
+import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityTestContext;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockAdministratorUser;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockAuthenticatedUser;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockGuestUser;
@@ -15,7 +13,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -29,8 +26,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(ChangePasswordResource.class)
-@Import({WebSecurityConfig.class, InMemoryUserDetailsConfig.class, BCryptPasswordEncoder.class, RateLimitConfig.class})
-@ActiveProfiles({"prod", "test"})
+@WebSecurityTestContext
+@Import(BCryptPasswordEncoder.class)
 class ChangePasswordResourceTest {
     private static final String REQUEST_TEMPLATE = """
             {

@@ -2,18 +2,14 @@ package com.github.nramc.dev.journey.api.account.web.users.registration;
 
 import com.github.nramc.dev.journey.api.account.usecase.AccountActivationUseCase;
 import com.github.nramc.dev.journey.api.account.usecase.RegistrationUseCase;
-import com.github.nramc.dev.journey.api.infrastructure.security.InMemoryUserDetailsConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.RateLimitConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityConfig;
+import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityTestContext;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -28,8 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = {AccountRegistrationResource.class})
-@Import({InMemoryUserDetailsConfig.class, WebSecurityConfig.class, RateLimitConfig.class})
-@ActiveProfiles({"test"})
+@WebSecurityTestContext
 @MockitoBean(types = {RegistrationUseCase.class, AccountActivationUseCase.class})
 class AccountRegistrationResourceTest {
     private static final String SIGNUP_REQUEST_TEMPLATE = """

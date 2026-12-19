@@ -3,9 +3,7 @@ package com.github.nramc.dev.journey.api.account.web.users.security.attributes.t
 import com.github.nramc.dev.journey.api.account.codes.totp.QRImageDetails;
 import com.github.nramc.dev.journey.api.account.codes.totp.TotpUseCase;
 import com.github.nramc.dev.journey.api.account.repository.AuthUser;
-import com.github.nramc.dev.journey.api.infrastructure.security.InMemoryUserDetailsConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.RateLimitConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityConfig;
+import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityTestContext;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockAuthenticatedUser;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockGuestUser;
 import com.github.nramc.dev.journey.api.shared.domain.user.security.TotpCode;
@@ -15,9 +13,7 @@ import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -39,8 +35,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(TotpResource.class)
-@Import({WebSecurityConfig.class, InMemoryUserDetailsConfig.class, RateLimitConfig.class})
-@ActiveProfiles({"prod", "test"})
+@WebSecurityTestContext
 class TotpResourceTest {
     private static final String SECRET_KEY = "E6DCVTM46CLPRXOE6NNNXCPWAIR3L5QZss";
     private static final String TOTP_CODE = "123456";
