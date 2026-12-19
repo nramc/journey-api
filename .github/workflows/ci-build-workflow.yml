@@ -63,14 +63,14 @@ jobs:
 
       - name: Start application for Security Testing
         run: |
-          ./mvnw clean install -DskipTests
+          ./mvnw clean install -DskipTests -DskipITs
           ./mvnw spring-boot:start@integration-app -pl journey-api-tests
         env:
           SPRING_PROFILES_ACTIVE: integration
 
       - name: Wait for application to start
         run: |
-          timeout 60 bash -c 'until curl -s http://localhost:8080/actuator/health; do sleep 5; done'
+          timeout 60 bash -c 'until curl --fail --silent --output /dev/null http://localhost:8080/actuator/health; do sleep 2; done'
 
       - name: ZAP Scan
         uses: zaproxy/action-af@v0.3.0

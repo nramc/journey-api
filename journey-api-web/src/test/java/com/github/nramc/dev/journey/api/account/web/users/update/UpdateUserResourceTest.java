@@ -3,9 +3,7 @@ package com.github.nramc.dev.journey.api.account.web.users.update;
 import com.github.nramc.dev.journey.api.account.repository.AuthUser;
 import com.github.nramc.dev.journey.api.account.repository.attributes.UserSecurityAttributeService;
 import com.github.nramc.dev.journey.api.account.web.users.UsersData;
-import com.github.nramc.dev.journey.api.infrastructure.security.InMemoryUserDetailsConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.RateLimitConfig;
-import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityConfig;
+import com.github.nramc.dev.journey.api.infrastructure.security.WebSecurityTestContext;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockAdministratorUser;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockAuthenticatedUser;
 import com.github.nramc.dev.journey.api.infrastructure.security.WithMockGuestUser;
@@ -13,10 +11,8 @@ import com.github.nramc.dev.journey.api.infrastructure.security.WithMockMaintain
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.provisioning.UserDetailsManager;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -35,8 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(UpdateUserResource.class)
-@Import({WebSecurityConfig.class, InMemoryUserDetailsConfig.class, RateLimitConfig.class})
-@ActiveProfiles({"prod", "test"})
+@WebSecurityTestContext
 class UpdateUserResourceTest {
     private static final String UPDATE_USER_REQUEST_TEMPLATE = """
             {

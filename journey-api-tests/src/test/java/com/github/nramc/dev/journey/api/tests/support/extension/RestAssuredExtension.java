@@ -5,8 +5,11 @@ import io.restassured.RestAssured;
 import io.restassured.config.HttpClientConfig;
 import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
+
+import java.time.Duration;
 
 /**
  * A JUnit 5 extension that configures RestAssured settings for Integration and QA acceptance tests.
@@ -54,7 +57,7 @@ public class RestAssuredExtension implements BeforeAllCallback {
     private static final int TIMEOUT_IN_MILLISECONDS = 10_000;
 
     @Override
-    public void beforeAll(ExtensionContext context) {
+    public void beforeAll(@NonNull ExtensionContext context) {
 
         RestAssured.reset();
         RestAssured.filters(
@@ -63,10 +66,8 @@ public class RestAssuredExtension implements BeforeAllCallback {
                 new ResponseLoggingFilter()
         );
         RestAssured.config = RestAssured.config().httpClient(HttpClientConfig.httpClientConfig()
-                .setParam("http.connection.timeout", TIMEOUT_IN_MILLISECONDS)
-                .setParam("http.socket.timeout", TIMEOUT_IN_MILLISECONDS)
-                .setParam("http.connection.max.age", TIMEOUT_IN_MILLISECONDS)
-                .setParam("http.socket.max.age", TIMEOUT_IN_MILLISECONDS)
+                .connectTimeout(Duration.ofMillis(TIMEOUT_IN_MILLISECONDS))
+                .readTimeout(Duration.ofMillis(TIMEOUT_IN_MILLISECONDS))
         );
     }
 }
