@@ -38,18 +38,9 @@
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.coverage.exclusions>**/com/github/nramc/dev/journey/api/migration/**</sonar.coverage.exclusions>
 
-        <!-- open-rewrite disable recipes execution  -->
-        <rewrite-maven-plugin.skip.run-execution>false</rewrite-maven-plugin.skip.run-execution>
-        <rewrite-maven-plugin.skip.dry-run-execution>false</rewrite-maven-plugin.skip.dry-run-execution>
-
         <!--    mvn versions:display-property-updates    -->
         <geojson4j.version>2.0.28</geojson4j.version>
         <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-        <rewrite-logging-frameworks.version>3.32.0</rewrite-logging-frameworks.version>
-        <rewrite-maven-plugin.version>6.46.1</rewrite-maven-plugin.version>
-        <rewrite-pom-cache-dir>${maven.multiModuleProjectDirectory}/.rewrite-cache</rewrite-pom-cache-dir>
-        <rewrite-static-analysis.version>2.41.1</rewrite-static-analysis.version>
-        <rewrite-testing-frameworks.version>3.44.0</rewrite-testing-frameworks.version>
         <spring-ai.version>2.1.0</spring-ai.version>
         <spring-cloud-contract.version>5.0.3</spring-cloud-contract.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.2.1</springdoc-openapi-starter-webmvc-ui.version>
@@ -248,84 +239,6 @@
     </build>
 
     <profiles>
-        <profile>
-            <id>ci-profile</id>
-            <properties>
-                <rewrite-maven-plugin.skip.run-execution>true</rewrite-maven-plugin.skip.run-execution>
-            </properties>
-            <activation>
-                <property>
-                    <name>env.CI</name>
-                    <value>true</value>
-                </property>
-            </activation>
-        </profile>
-        <profile>
-            <id>open-rewrite</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.openrewrite.maven</groupId>
-                        <artifactId>rewrite-maven-plugin</artifactId>
-                        <version>${rewrite-maven-plugin.version}</version>
-                        <executions>
-
-                            <execution>
-                                <id>run-open-rewrite-execution</id>
-                                <goals>
-                                    <goal>runNoFork</goal>
-                                </goals>
-                                <phase>process-sources</phase>
-                                <configuration>
-                                    <rewriteSkip>${rewrite-maven-plugin.skip.run-execution}</rewriteSkip>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>dry-run-open-rewrite-execution</id>
-                                <goals>
-                                    <goal>dryRunNoFork</goal>
-                                </goals>
-                                <phase>prepare-package</phase>
-                                <configuration>
-                                    <rewriteSkip>${rewrite-maven-plugin.skip.dry-run-execution}</rewriteSkip>
-                                </configuration>
-                            </execution>
-                        </executions>
-                        <configuration>
-                            <failOnDryRunResults>true</failOnDryRunResults>
-                            <pomCacheDirectory>${rewrite-pom-cache-dir}</pomCacheDirectory>
-                            <activeRecipes>
-                                <recipe>com.github.nramc.recipes.sources</recipe>
-                                <recipe>com.github.nramc.recipes.testing</recipe>
-                            </activeRecipes>
-                            <activeStyles>
-                                <style>org.openrewrite.java.IntelliJ</style>
-                            </activeStyles>
-                            <exclusions>
-                                <exclusion>**/target/**</exclusion>
-                            </exclusions>
-                        </configuration>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.openrewrite.recipe</groupId>
-                                <artifactId>rewrite-logging-frameworks</artifactId>
-                                <version>${rewrite-logging-frameworks.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.openrewrite.recipe</groupId>
-                                <artifactId>rewrite-static-analysis</artifactId>
-                                <version>${rewrite-static-analysis.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.openrewrite.recipe</groupId>
-                                <artifactId>rewrite-testing-frameworks</artifactId>
-                                <version>${rewrite-testing-frameworks.version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
         <profile>
             <id>coverage</id>
             <build>

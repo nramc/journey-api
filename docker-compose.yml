@@ -52,16 +52,6 @@ services:
     profiles:
       - default
 
-# Piper server configuration: Make sure to align with production environment settings
-  piper:
-    build: piper
-    container_name: piper-server
-    ports:
-      - "5001:5000"
-    profiles:
-      - tts
-
-
 volumes:
   data: {}
 

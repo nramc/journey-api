@@ -44,7 +44,6 @@ class OpenApiDocumentationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.paths['/rest/journey']").exists())
                 .andExpect(jsonPath("$.paths['/rest/login']").exists())
-                .andExpect(jsonPath("$.paths['/rest/ai/enhance-narration']").exists())
-                .andExpect(jsonPath("$.paths['/api/tts/synthesize']").exists());
+                .andExpect(jsonPath("$.paths['/rest/ai/enhance-narration']").exists());
     }
 }

@@ -39,8 +39,9 @@ Persists geospatial journey data in MongoDB Atlas using GeoJSON (`geojson4j` lib
 ```bash
 ./mvnw verify                        # build + checkstyle + tests
 ./mvnw verify -P coverage            # with JaCoCo coverage report
-./mvnw verify -P open-rewrite        # apply OpenRewrite recipes then verify
 ```
+
+OpenRewrite recipes are kept in the root `rewrite.yml` for explicit standalone CLI runs; they are not part of the Maven build.
 
 Checkstyle runs at `verify` phase using `config/checkstyle/journey_checks.xml`. **Do not suppress violations without
 adding to `config/checkstyle/checkstyle-suppressions.xml`.**

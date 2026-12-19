@@ -127,8 +127,9 @@ Key env vars (prod): `GEMINI_API_KEY`, `NOREPLY_EMAIL`, `NOREPLY_EMAIL_PWD`, `CL
 ./mvnw spring-boot:run -pl journey-api-web -Dspring-boot.run.profiles=dev  # auto-starts MongoDB, Mailpit via Docker Compose
 ./mvnw verify                                     # build + checkstyle + all tests
 ./mvnw verify -P coverage                         # with JaCoCo report
-./mvnw verify -P open-rewrite                     # apply OpenRewrite recipes first
 ```
+
+OpenRewrite recipes are kept in the root `rewrite.yml` for explicit standalone CLI runs; they are not part of the Maven build.
 
 - Dev actuator runs on port **8081** (separate from the main app port)
 - Mongo Express UI: http://localhost:9090 | Mailpit UI: http://localhost:8025

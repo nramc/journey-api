@@ -31,7 +31,7 @@ public class OpenApiDocumentationConfig {
                                 Backend For Frontend (BFF) REST API for the Journeys Single Page Application.
 
                                 This API powers geospatial journey management, user authentication,
-                                multi-factor authentication, AI-assisted narration, and text-to-speech features.
+                                multi-factor authentication, and AI-assisted narration.
                                 """
                         )
                         .license(new License().name("MIT License").identifier("MIT"))
