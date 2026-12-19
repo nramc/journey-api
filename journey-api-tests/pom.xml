@@ -179,6 +179,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <configuration>
+                    <skipITs>${skipTests}</skipITs>
                     <includes>
                         <include>**/*Test.java</include> <!-- Matches classes ending with 'Test' -->
                     </includes>
