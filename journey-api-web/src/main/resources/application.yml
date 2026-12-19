@@ -134,14 +134,6 @@ journey:
           least-last-retried: 1m
           batch-size: 100
           max-immediate-retry: 3
-    tts:
-      base-url: https://piper-tts-service-otp3.onrender.com
-      default-voice: en_US-lessac-medium
-      default-length-scale: 0.9
-      default-noise-scale: 0.7
-      default-noise-w-scale: 0.8
-
-
 jwt:
   private-key: 'file:/etc/secrets/jwt-private.key'
   public-key: 'file:/etc/secrets/jwt-public.pub'
@@ -183,10 +175,6 @@ springdoc:
     - group: AI
       packages-to-scan:
         - com.github.nramc.dev.journey.api.ai
-    - group: TTS
-      packages-to-scan:
-        - com.github.nramc.dev.journey.api.tts.web
-
 service:
   cloudinary:
     api-key: ${CLOUDINARY_API_KEY}

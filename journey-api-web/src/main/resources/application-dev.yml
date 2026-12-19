@@ -49,7 +49,7 @@ spring:
   docker:
     compose:
       profiles:
-        active: default, tts
+        active: default
 
 server:
   ssl:
@@ -65,5 +65,3 @@ management:
 
 journey:
   module:
-    tts:
-      base-url: http://localhost:5001
