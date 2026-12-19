@@ -60,7 +60,7 @@
         <maven-build-cache-extension.version>1.2.0</maven-build-cache-extension.version>
         <archunit-junit5.version>1.5.1</archunit-junit5.version>
         <spring-modulith.version>2.2.0</spring-modulith.version>
-        <wiremock-standalone.version>3.13.2</wiremock-standalone.version>
+        <wiremock-standalone.version>3.13.3</wiremock-standalone.version>
         <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
         <checkstyle.version>14.5.0</checkstyle.version>
         <webauthn-server-core.version>2.10.1</webauthn-server-core.version>
