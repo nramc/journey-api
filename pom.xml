@@ -41,7 +41,7 @@
         <!--    mvn versions:display-property-updates    -->
         <geojson4j.version>2.0.28</geojson4j.version>
         <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
         <spring-cloud-contract.version>5.0.3</spring-cloud-contract.version>
         <springdoc-openapi-starter-webmvc-ui.version>3.2.1</springdoc-openapi-starter-webmvc-ui.version>
         <swagger.version>3.0.0</swagger.version>
