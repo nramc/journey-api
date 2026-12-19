@@ -15,8 +15,8 @@
         <allure.version>3.2.0</allure.version>
         <allure-commandline.version>2.46.2</allure-commandline.version>
         <allure-maven.version>3.2.1</allure-maven.version>
-        <aspectjweaver.version>1.9.23</aspectjweaver.version>
-        <rest-assured-bom.version>6.3.0</rest-assured-bom.version>
+        <aspectjweaver.version>1.9.27</aspectjweaver.version>
+        <rest-assured-bom.version>7.0.1</rest-assured-bom.version>
 
         <!-- test suite properties -->
         <skipTests>false</skipTests>
@@ -42,7 +42,7 @@
       <dependency>
         <groupId>org.springframework.cloud</groupId>
         <artifactId>spring-cloud-dependencies</artifactId>
-        <version>2026.0.0</version>
+        <version>2026.0.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -78,6 +78,11 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.aspectj</groupId>
