@@ -105,7 +105,6 @@ Sincere Thanks to following open source community for their wonderful efforts to
 - [geojson4j](https://github.com/nramc/geojson4j) - GeoJSON domain types
 - [Spring AI](https://spring.io/projects/spring-ai) - AI integration (Google Gemini)
 - [Spring Rest Doc](https://springdoc.org) - Spring REST Doc with Open API support for Swagger UI
-- [OpenRewrite](https://docs.openrewrite.org/) - Automated source code refactoring
 - [Docker](https://www.docker.com/) - Containerization
 - [Testcontainers](https://testcontainers.com/) - Run containers on-demand for development and testing
 - [Mailpit](https://mailpit.axllent.org/) - Local email testing

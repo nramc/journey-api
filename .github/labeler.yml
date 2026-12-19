@@ -8,7 +8,6 @@ dependencies:
     - any-glob-to-any-file:
         - '**/pom.xml'
         - 'renovate.json5'
-        - 'rewrite.yml'
 
 # ── Documentation ─────────────────────────────────────────────────────────────
 documentation:
